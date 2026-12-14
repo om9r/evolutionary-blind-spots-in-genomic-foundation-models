@@ -1,0 +1,36 @@
+project_name: EvoBlind
+random_seed: 42
+
+dataset:
+  window_size: 512
+  upstream: 256
+  downstream: 256
+  samples_per_species: 1000
+  negative_positive_ratio: 1
+  minimum_tss_distance: 2000
+  gc_tolerance: 0.02
+  repeat_tolerance: 0.10
+
+species:
+  human:
+    assembly: GRCh38
+  mouse:
+    assembly: GRCm39
+  zebrafish:
+    assembly: GRCz11
+
+splits:
+  train_chromosomes: ["1", "2", "3", "4", "5", "6",
+                      "7", "8", "9", "10", "11", "12",
+                      "13", "14", "15", "16"]
+  validation_chromosomes: ["17", "18", "19"]
+  test_chromosomes: ["20", "21", "22"]
+
+foundation_model:
+  checkpoint: InstaDeepAI/nucleotide-transformer-v2-50m-multi-species
+  pooling: masked_mean
+  batch_size: 8
+
+evaluation:
+  bootstrap_iterations: 1000
+  regularization_grid: [0.01, 0.1, 1, 10]

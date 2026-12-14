@@ -1,0 +1,10 @@
+data/raw/
+data/processed/
+data/external/
+models/
+__pycache__/
+.ipynb_checkpoints/
+.DS_Store
+*.fai
+*.pt
+*.npy
